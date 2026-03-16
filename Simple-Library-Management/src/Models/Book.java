@@ -1,6 +1,12 @@
 package Models;
 
-public class Book {
+import java.io.Serial;
+import java.io.Serializable;
+
+public class Book implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
 
     private int id;
     private String title;
@@ -8,6 +14,8 @@ public class Book {
     private String isbn;
     private int quantity;
     private int availableQuantity;
+
+    public Book() {}
 
     public Book(int id, String title, String author, String isbn, int quantity, int availableQuantity) {
         this.id = id;

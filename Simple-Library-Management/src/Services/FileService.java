@@ -10,97 +10,97 @@ import java.util.List;
 
 public class FileService implements Serializable {
 
-    private static final String BOOKS_FILE = "data/books.txt";
-    private static final String MEMBERS_FILE = "data/members.txt";
-    private static final String TRANSACTION_FILE = "data/transaction.txt";
+    private static final String BOOKS_FILE = "src/Data/books.txt";
+    private static final String MEMBERS_FILE = "src/Data/members.txt";
+    private static final String TRANSACTION_FILE = "src/Data/transaction.txt";
 
     public void saveBooks(List<Book> books) throws IOException {
         try (FileOutputStream fos = new FileOutputStream(BOOKS_FILE);
              ObjectOutputStream oos  = new ObjectOutputStream(fos) ) {
 
             oos.writeObject(books);
-
             oos.flush();
-            System.out.println("Books successfully written to " + BOOKS_FILE);
         } catch(IOException e) {
             throw new RuntimeException(e);
         }
     }
 
-    public List<Book> loadBooks() throws IOException {
+    public List<Book> loadBooks() {
         File file = new File(BOOKS_FILE);
-        List<Book> books = new ArrayList<>();
 
-        if (!file.exists()) return new ArrayList<>();
+        if (!file.exists() || file.length() == 0) {
+            return new ArrayList<>();
+        }
 
         try (FileInputStream fis = new FileInputStream(BOOKS_FILE);
              ObjectInputStream ois = new ObjectInputStream(fis)) {
 
-            books = (List<Book>) ois.readObject();
-        } catch(IOException | ClassNotFoundException e){
-            throw new RuntimeException(e);
-        }
+            return (List<Book>) ois.readObject();
 
-        return books;
+        } catch(EOFException e) {
+            return new ArrayList<>();
+        } catch(IOException | ClassNotFoundException e){
+            throw new RuntimeException("Error loading books: " + e.getMessage(), e);
+        }
     }
 
     public void saveMember(List<Member> member) throws IOException {
-        try(
-                FileOutputStream fos = new FileOutputStream(MEMBERS_FILE);
-                ObjectOutputStream oos = new ObjectOutputStream(fos) ) {
+        try (FileOutputStream fos = new FileOutputStream(MEMBERS_FILE);
+             ObjectOutputStream oos = new ObjectOutputStream(fos)) {
 
             oos.writeObject(member);
-
             oos.flush();
-            System.out.println("Member successfully added to " + MEMBERS_FILE);
         } catch (IOException e){
             throw new RuntimeException(e);
         }
     }
 
-    public List<Member> loadMember() throws IOException, ClassNotFoundException {
+    public List<Member> loadMember() {
         File file = new File(MEMBERS_FILE);
-        List<Member> members = new ArrayList<>();
 
-        if(!file.exists()) return new ArrayList<>();
-
-        try(FileInputStream fis = new FileInputStream(MEMBERS_FILE);
-            ObjectInputStream ois = new ObjectInputStream(fis)
-        ) {
-           members = (List<Member>) ois.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
+        if(!file.exists() || file.length() == 0) {
+            return new ArrayList<>();
         }
 
-        return members;
+        try(FileInputStream fis = new FileInputStream(MEMBERS_FILE);
+            ObjectInputStream ois = new ObjectInputStream(fis)) {
+
+            return (List<Member>) ois.readObject();
+
+        } catch(EOFException e) {
+            return new ArrayList<>();
+        } catch(IOException | ClassNotFoundException e) {
+            throw new RuntimeException("Error loading members: " + e.getMessage(), e);
+        }
     }
 
     public void saveTransaction(List<Transaction> transaction) throws IOException {
-        try( FileOutputStream fos = new FileOutputStream(TRANSACTION_FILE);
-             ObjectOutputStream  oos  =  new ObjectOutputStream(fos)
-        ) {
-            oos.writeObject(transaction);
+        try(FileOutputStream fos = new FileOutputStream(TRANSACTION_FILE);
+            ObjectOutputStream oos = new ObjectOutputStream(fos)) {
 
+            oos.writeObject(transaction);
             oos.flush();
-            System.out.println("Transaction Saved Successfully to " + TRANSACTION_FILE);
         } catch (IOException e){
             throw new RuntimeException(e);
         }
     }
 
-    public List<Transaction> loadTransaction() throws IOException, ClassNotFoundException {
+    public List<Transaction> loadTransaction() {
         File file = new File(TRANSACTION_FILE);
-        List<Transaction> transactions = new ArrayList<>();
 
-        if(!file.exists()) return new ArrayList<>();
-        try(FileInputStream fis = new FileInputStream(TRANSACTION_FILE);
-            ObjectInputStream ois = new ObjectInputStream(fis)
-        ) {
-            transactions = (List<Transaction>) ois.readObject();
-        } catch(IOException | ClassNotFoundException e){
-            throw new RuntimeException(e);
+        if(!file.exists() || file.length() == 0) {
+            return new ArrayList<>();
         }
 
-        return transactions;
+        try(FileInputStream fis = new FileInputStream(TRANSACTION_FILE);
+            ObjectInputStream ois = new ObjectInputStream(fis)) {
+
+            return (List<Transaction>) ois.readObject();
+
+        } catch(EOFException e) {
+            return new ArrayList<>();
+        } catch(IOException | ClassNotFoundException e){
+            throw new RuntimeException("Error loading transactions: " + e.getMessage(), e);
+        }
     }
 }

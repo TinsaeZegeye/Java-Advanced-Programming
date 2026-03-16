@@ -6,13 +6,13 @@ import Models.Member;
 import Models.Transaction;
 
 import java.io.IOException;
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.stream.Collectors;
 
-public class LibraryService {
+public class LibraryService implements Serializable {
     private List<Book> books;
     private List<Member> members;
     private List<Transaction> transactions;
@@ -27,14 +27,10 @@ public class LibraryService {
    }
 
    private void loadData() {
-       try {
-           books = fileService.loadBooks();
-           members = fileService.loadMember();
-           transactions = fileService.loadTransaction();
+       books = fileService.loadBooks();
+       members = fileService.loadMember();
+       transactions = fileService.loadTransaction();
 
-       } catch (ClassNotFoundException | IOException e) {
-           throw new RuntimeException(e);
-       }
    }
 
    private void saveData(){
@@ -50,6 +46,7 @@ public class LibraryService {
    public void addBook(Book book){
        books.add(book);
        saveData();
+       System.out.println("Book Successfully Saved!");
    }
 
    public List<Book> getAllBooks() {
@@ -77,11 +74,13 @@ public class LibraryService {
        Book book = findBookById(id);
        books.remove(book);
        saveData();
+       System.out.println("Book Deleted Successfully!");
    }
 
    public void addMember(Member member) {
        members.add(member);
        saveData();
+       System.out.println("Member Added Successfully!");
    }
 
    public List<Member> getAllMembers() {
@@ -102,12 +101,13 @@ public class LibraryService {
 
    public void deleteMember(int id) throws LibraryException {
        Member member = findMemberById(id);
-       if(member.getBorrowedBooks().isEmpty()) {
+       if(!member.getBorrowedBooks().isEmpty()) {
            throw new LibraryException("Cannot delete member with borrowed books");
        }
 
        members.remove(member);
        saveData();
+       System.out.println("Member Removed Successfully!");
    }
 
    public void borrowBook(int bookId, int memberId) throws LibraryException {
@@ -130,6 +130,7 @@ public class LibraryService {
        transactions.add(transaction);
 
        saveData();
+       System.out.println("Transaction Saved Successfully!");
    }
 
    public void returnBook(int bookId, int memberId) throws LibraryException {
@@ -143,6 +144,7 @@ public class LibraryService {
        transaction.setReturnDate(LocalDate.now());
 
        saveData();
+       System.out.println("Book Successfully Returned!");
    }
 
    public List<Transaction> getAllTransactions() {

@@ -1,8 +1,13 @@
 package Models;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class Transaction {
+public class Transaction implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private int transactionId;
     private int bookId;
     private int memberId;
