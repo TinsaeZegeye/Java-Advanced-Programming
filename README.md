@@ -9,6 +9,7 @@ A comprehensive collection of advanced Java programming exercises, and mini proj
 ## 📋 Table of Contents
 - [Overview](#overview)
 - [Prerequisites](#prerequisites)
+- [Topics](#topics)
 
 ## 🎯 Overview
 
@@ -29,5 +30,9 @@ This repository contains hands-on exercises, and mini-projects demonstrating adv
 ### 1. **Packages**
 - How to create packages
 - How to use packages
-- [Demonastration project](https://github.com/TinsaeZegeye/Java-Advanced-Programming/tree/main/Simple-Library-Management)
+- [Demonstration project](https://github.com/TinsaeZegeye/Java-Advanced-Programming/tree/main/Simple-Library-Management)
+
+### 2. **ArrayList**
+- Array List Demonstration with Black Jack Game
+- [Demonstration Project](https://github.com/TinsaeZegeye/Java-Advanced-Programming/tree/main/Black-Jack)
 
